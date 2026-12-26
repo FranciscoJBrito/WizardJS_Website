@@ -7,6 +7,7 @@ import { Platforms } from "./_home/Platforms";
 import { Playground } from "./_home/Playground";
 import { ERASED, LOOP, TYPED } from "./_home/snippets";
 import { GitHubButton, Stars } from "./_home/Stars";
+import { getContributors, getLatestRelease, getStars } from "./_lib/github";
 import { RELEASES_URL, REPO } from "./_lib/releases";
 
 const LOOP_ERROR = `  2 |
@@ -39,7 +40,12 @@ const PROJECT = [
   { href: `${REPO_URL}/blob/develop/LICENSE`, label: "MIT License" },
 ];
 
-export default function Home() {
+/** Seconds before the page is rebuilt with fresh GitHub data. */
+export const revalidate = 600;
+
+export default async function Home() {
+  const [stars, release, people] = await Promise.all([getStars(), getLatestRelease(), getContributors()]);
+
   return (
     <div className={s.root} id="top">
       <header className={s.nav}>
@@ -51,8 +57,8 @@ export default function Home() {
             ))}
           </nav>
           <div className={s.navActions}>
-            <GitHubButton />
-            <Download variant="nav" />
+            <GitHubButton count={stars} />
+            <Download variant="nav" release={release} />
           </div>
         </div>
       </header>
@@ -63,7 +69,7 @@ export default function Home() {
           <p className={s.lede}>
             WizardJS runs your JavaScript and TypeScript as you write it. Free, offline and right on your desktop.
           </p>
-          <Download variant="hero" />
+          <Download variant="hero" release={release} />
           <div className={s.stage}>
             <picture>
               <source media="(max-width: 760px)" srcSet="/art/tall.webp" width={1200} height={2080} />
@@ -172,7 +178,7 @@ export default function Home() {
             <h2>At home on every desktop</h2>
             <p>The same app on macOS, Windows and Linux. Pick your installer and you’re ready to write.</p>
           </div>
-          <Platforms />
+          <Platforms release={release} />
         </section>
 
         <section id="open-source" className={s.openSource}>
@@ -183,11 +189,11 @@ export default function Home() {
               request. These are the people building it.
             </p>
             <div className={s.actions}>
-              <a className={s.primary} href={REPO_URL} target="_blank" rel="noopener noreferrer">Star on GitHub <Stars /></a>
+              <a className={s.primary} href={REPO_URL} target="_blank" rel="noopener noreferrer">Star on GitHub <Stars count={stars} /></a>
               <a className={s.secondary} href={CONTRIBUTING_URL} target="_blank" rel="noopener noreferrer">How to contribute</a>
             </div>
           </div>
-          <Contributors />
+          <Contributors people={people} />
         </section>
 
         <section className={s.closing}>
@@ -197,7 +203,7 @@ export default function Home() {
           </picture>
           <div>
             <h2>Cast your first spell today</h2>
-            <Download variant="closing" />
+            <Download variant="closing" release={release} />
           </div>
         </section>
       </main>

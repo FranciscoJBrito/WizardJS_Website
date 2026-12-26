@@ -1,8 +1,5 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { LinuxIcon } from "@/assets/icons";
-import { EDITIONS, OS_NAMES, REPO, fetchLatestRelease, type OS, type Release } from "../_lib/releases";
+import { EDITIONS, OS_NAMES, REPO, type OS, type Release } from "../_lib/releases";
 import s from "./home.module.css";
 
 function OsIcon({ os }: { os: OS }) {
@@ -21,13 +18,7 @@ function OsIcon({ os }: { os: OS }) {
 const ORDER: OS[] = ["macos", "windows", "linux"];
 
 /** One card per operating system, each linking straight to its installers. */
-export function Platforms() {
-  const [release, setRelease] = useState<Release>({ version: null, urls: {} });
-
-  useEffect(() => {
-    fetchLatestRelease().then(setRelease);
-  }, []);
-
+export function Platforms({ release }: { release: Release }) {
   return (
     <ul className={s.platforms}>
       {ORDER.map((os) => (
