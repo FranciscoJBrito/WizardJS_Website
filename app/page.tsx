@@ -1,8 +1,8 @@
-import { HatMark } from "./_grimoire/engravings";
 import { Code } from "./_home/Code";
 import { Contributors } from "./_home/Contributors";
 import { Download } from "./_home/Download";
 import s from "./_home/home.module.css";
+import { HatMark } from "./_home/HatMark";
 import { Platforms } from "./_home/Platforms";
 import { Playground } from "./_home/Playground";
 import { ERASED, LOOP, TYPED } from "./_home/snippets";
@@ -189,32 +189,40 @@ export default function Home() {
           </div>
           <Contributors />
         </section>
+
+        <section className={s.closing}>
+          <picture>
+            <source media="(max-width: 760px)" srcSet="/art/wand-tall.webp" width={1200} height={1200} />
+            <img src="/art/wand.webp" width={2400} height={1000} alt="" loading="lazy" />
+          </picture>
+          <div>
+            <h2>Cast your first spell today</h2>
+            <Download variant="closing" />
+          </div>
+        </section>
       </main>
 
       <footer className={s.footer}>
-        <div className={s.footerInner}>
-          <div className={s.closing}>
-            <h2>Cast your first spell today</h2>
-            <Download variant="footer" />
-          </div>
-          <div className={s.footerLinks}>
-            <a className={s.brand} href="#top">
-              <HatMark className={s.mark} />
-              WizardJS
-            </a>
-            <nav aria-label="Product">
-              <h3>Product</h3>
-              {SECTIONS.map((section) => (
-                <a key={section.href} href={section.href}>{section.label}</a>
-              ))}
-            </nav>
-            <nav aria-label="Project">
-              <h3>Project</h3>
-              {PROJECT.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
-              ))}
-            </nav>
-          </div>
+        <div>
+          <a className={s.brand} href="#top">
+            <HatMark className={s.mark} />
+            WizardJS
+          </a>
+          <p>The open source JavaScript and TypeScript playground for your desktop.</p>
+        </div>
+        <div className={s.footerLinks}>
+          <nav aria-label="Product">
+            <h3>Product</h3>
+            {SECTIONS.map((section) => (
+              <a key={section.href} href={section.href}>{section.label}</a>
+            ))}
+          </nav>
+          <nav aria-label="Project">
+            <h3>Project</h3>
+            {PROJECT.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+            ))}
+          </nav>
         </div>
       </footer>
     </div>

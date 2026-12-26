@@ -1,6 +1,6 @@
-"""Renders the landing artwork: a wizard hat, a glass orb and a tower on folds of silk.
+"""Renders the landing artwork: a wizard hat, a glass orb, a tower and a wand on folds of silk.
 
-blender -b --python-exit-code 1 -P scripts/art/scene.py -- <wide|tall|ward|tower|tower-tall> <out.png> [samples] [scale%]
+blender -b --python-exit-code 1 -P scripts/art/scene.py -- <wide|tall|ward|tower|tower-tall|wand|wand-tall> <out.png> [samples] [scale%]
 """
 import math
 import sys
@@ -207,6 +207,26 @@ def build_tower(base, stone, roof, trim, lit):
         scene.collection.objects.link(bpy.data.objects.new("window", mesh))
 
 
+def build_wand(tip, tilt, wood, trim):
+    """A wand whose tip sits at `tip`, with the handle hanging below it."""
+    root = bpy.data.objects.new("wand", None)
+    scene.collection.objects.link(root)
+    parts = [
+        revolve("shaft", [(0.0, 0.0), (0.05, 0.0), (0.065, -0.3), (0.11, -2.75), (0.11, -2.8)], (0, 0, 0), wood),
+        revolve("handle", [(0.11, -2.75), (0.15, -2.85), (0.135, -3.15), (0.165, -3.6), (0.15, -3.95), (0.17, -4.05), (0, -4.05)],
+                (0, 0, 0), wood),
+        revolve("cap", [(0, 0.07), (0.045, 0.055), (0.075, 0), (0.08, -0.06), (0.08, -0.26), (0.06, -0.28)], (0, 0, 0), trim),
+        revolve("pommel", [(0.1, -4.0)] + [(math.sin(t) * 0.2, -4.17 + math.cos(t) * 0.2) for t in np.linspace(0.5, math.pi, 24)],
+                (0, 0, 0), trim),
+    ]
+    for z, radius in ((-2.78, 0.15), (-2.92, 0.165)):
+        parts.append(revolve("collar", [(radius - 0.06, z - 0.05), (radius, z - 0.045), (radius + 0.025, z), (radius, z + 0.045),
+                                        (radius - 0.06, z + 0.05)], (0, 0, 0), trim))
+    for part in parts:
+        part.parent = root
+    root.location, root.rotation_euler = tip, tilt
+
+
 def build_moon(loc, size, mat):
     outer = [(math.cos(t), math.sin(t)) for t in np.linspace(math.radians(50), math.radians(310), 90)]
     tip = outer[-1]
@@ -277,6 +297,14 @@ elif shot == "tower-tall":
     HAT = Vector((0, 0.6, 0))
     camera((0, -14.5, 3.4), (0, 0.6, 0.9), 88)
     size = (1200, 1900)
+elif shot == "wand":
+    HAT = Vector((2.6, 0.6, 0))
+    camera((0, -13.5, 4.3), (0, 0.6, 1.7), 50)
+    size = (2400, 1000)
+elif shot == "wand-tall":
+    HAT = Vector((0, 0.6, 0))
+    camera((0, -13.5, 4.3), (0.12, 0.6, 1.75), 88)
+    size = (1200, 1200)
 else:
     HAT = Vector((0, 0.6, 0))
     camera((0, -11, 3.4), (0, 0.6, 1.5), 50)
@@ -299,6 +327,12 @@ if night:
     build_moon(HAT + Vector((-1.75, 1.2, 4.0)), 0.52, gold)
     build_star(HAT + Vector((1.6, 0.4, 3.75)), 0.2, gold, (0.1, 0.15, -0.3))
     build_star(HAT + Vector((-1.5, 0, 2.3)), 0.14, gold, (0.1, -0.2, 0.3))
+elif shot.startswith("wand"):
+    wood = material("wood", (0.040, 0.018, 0.095), 0.45)
+    build_wand(HAT + Vector((-0.75, 0, 2.55)), (math.radians(10), math.radians(-52), 0), wood, gold)
+    for x, z, scale, turn in ((-1.2, 2.95, 0.4, 0.3), (-0.45, 3.2, 0.2, -0.3), (-1.75, 2.3, 0.18, -0.2), (-1.95, 3.3, 0.13, 0.4),
+                              (0.3, 2.85, 0.11, 0.2)):
+        build_star(HAT + Vector((x, -0.2, z)), scale, gold, (0.1, turn / 2, turn))
 elif shot != "ward":
     hat = build_hat(felt, gold)
     hat.location = HAT + Vector((0, 0, 0.16))

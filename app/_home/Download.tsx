@@ -4,8 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { EDITIONS, OS_NAMES, RELEASES_URL, detectOS, fetchLatestRelease, type Edition, type OS, type Release } from "../_lib/releases";
 import s from "./home.module.css";
 
-/** Download button with a list of every edition. In the hero and footer it also links straight to the visitor's own. */
-export function Download({ variant }: { variant: "nav" | "hero" | "footer" }) {
+/** Download button with a list of every edition. In the hero and closing panel it also links straight to the visitor's own. */
+export function Download({ variant }: { variant: "nav" | "hero" | "closing" }) {
   const [open, setOpen] = useState(false);
   const [os, setOS] = useState<OS | null>(null);
   const [release, setRelease] = useState<Release>({ version: null, urls: {} });
