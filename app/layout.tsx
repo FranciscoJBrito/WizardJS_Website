@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, Fira_Code, Cinzel } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Fira_Code } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 
@@ -13,13 +13,6 @@ const firaCode = Fira_Code({
   variable: "--font-fira-code",
   subsets: ["latin"],
   display: "swap",
-});
-
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -75,6 +68,8 @@ export const metadata: Metadata = {
   category: "Technology",
 };
 
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -119,9 +114,8 @@ export default function RootLayout({
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icon.png" />
-        <meta name="theme-color" content="#07060a" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="format-detection" content="telephone=no" />
         <script
           type="application/ld+json"
@@ -131,7 +125,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${firaCode.variable} ${cinzel.variable} antialiased`}
+        className={`${inter.variable} ${firaCode.variable} antialiased`}
       >
         <Analytics />
         {children}

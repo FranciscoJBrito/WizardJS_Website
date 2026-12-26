@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import r from "./realms.module.css";
-import { DownloadMenu, RealmIcon, type OS } from "./DownloadMenu";
+import type { OS } from "../_lib/releases";
+import { DownloadMenu, RealmIcon } from "./DownloadMenu";
 import { inOut, prefersReducedMotion, ramp, trackSection } from "./motion";
 
 const REALMS: { os: OS; name: string; editions: string[] }[] = [

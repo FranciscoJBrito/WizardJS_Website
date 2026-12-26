@@ -14,6 +14,13 @@
   font-family: var(--font-fell), Georgia, serif;
 }
 
+/* The rest of the site is light: keep overscroll and the scrollbar dark here */
+html:has(.root),
+html:has(.root) body {
+  background: #07060a;
+  scrollbar-color: #3a3a3a #111;
+}
+
 /* Navigation */
 
 .nav {
