@@ -1,22 +1,18 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { EDITIONS, OS_NAMES, RELEASES_URL, detectOS, fetchLatestRelease, type Edition, type OS, type Release } from "../_lib/releases";
+import { EDITIONS, OS_NAMES, RELEASES_URL, detectOS, type Edition, type OS, type Release } from "../_lib/releases";
 import s from "./home.module.css";
 
 /** Download button with a list of every edition. In the hero and closing panel it also links straight to the visitor's own. */
-export function Download({ variant }: { variant: "nav" | "hero" | "closing" }) {
+export function Download({ variant, release }: { variant: "nav" | "hero" | "closing"; release: Release }) {
   const [open, setOpen] = useState(false);
   const [os, setOS] = useState<OS | null>(null);
-  const [release, setRelease] = useState<Release>({ version: null, urls: {} });
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
-  useEffect(() => {
-    setOS(detectOS());
-    fetchLatestRelease().then(setRelease);
-  }, []);
+  useEffect(() => setOS(detectOS()), []);
 
   useEffect(() => {
     if (!open) return;
