@@ -57,8 +57,9 @@ html:has(.root) {
   letter-spacing: -0.03em;
 }
 
-.mark {
-  width: 30px;
+.brand img {
+  width: 38px;
+  height: auto;
 }
 
 .links {
@@ -66,10 +67,69 @@ html:has(.root) {
   gap: 26px;
   margin-right: auto;
   font-size: 15px;
+  white-space: nowrap;
+}
+.links a {
+  display: flex;
+  align-items: center;
 }
 
 .links a:hover {
   color: var(--violet);
+}
+
+.navActions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Sized to match the nav download button beside it */
+.github {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #d9d6e3;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s;
+}
+.github:hover {
+  background: var(--mist);
+}
+.github svg {
+  width: 18px;
+}
+.github span {
+  min-width: 2ch;
+  text-align: center;
+}
+
+.star {
+  width: 18px;
+  color: #f2b200;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid rgb(255 255 255 / 0.28);
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* Buttons and the download menu */
@@ -711,6 +771,12 @@ svg.osIcon[data-os="linux"] {
 }
 
 @media (max-width: 1130px) {
+  .navInner {
+    gap: 24px;
+  }
+  .links {
+    gap: 18px;
+  }
   .typescript,
   .openSource,
   .footer {
@@ -913,6 +979,39 @@ svg.osIcon[data-os="linux"] {
   }
   .limits {
     gap: 28px;
+  }
+}
+
+/* Room for the logo, stars and download button in one row */
+@media (max-width: 430px) {
+  .navInner {
+    gap: 10px;
+  }
+  .navInner .brand {
+    gap: 7px;
+    font-size: 17px;
+  }
+  .navInner .brand img {
+    width: 33px;
+  }
+  .navActions {
+    gap: 8px;
+  }
+  .github {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .github svg {
+    width: 16px;
+  }
+  .download[data-variant="nav"] .primary {
+    padding: 0 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .github {
+    display: none;
   }
 }
 

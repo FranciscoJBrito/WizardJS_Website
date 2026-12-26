@@ -2,10 +2,11 @@ import { Code } from "./_home/Code";
 import { Contributors } from "./_home/Contributors";
 import { Download } from "./_home/Download";
 import s from "./_home/home.module.css";
-import { HatMark } from "./_home/HatMark";
+import { Logo } from "./_home/Logo";
 import { Platforms } from "./_home/Platforms";
 import { Playground } from "./_home/Playground";
 import { ERASED, LOOP, TYPED } from "./_home/snippets";
+import { GitHubButton, Stars } from "./_home/Stars";
 import { RELEASES_URL, REPO } from "./_lib/releases";
 
 const LOOP_ERROR = `  2 |
@@ -43,17 +44,16 @@ export default function Home() {
     <div className={s.root} id="top">
       <header className={s.nav}>
         <div className={s.navInner}>
-          <a className={s.brand} href="#top">
-            <HatMark className={s.mark} />
-            WizardJS
-          </a>
+          <Logo />
           <nav className={s.links}>
             {SECTIONS.map((section) => (
               <a key={section.href} href={section.href}>{section.label}</a>
             ))}
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
           </nav>
-          <Download variant="nav" />
+          <div className={s.navActions}>
+            <GitHubButton />
+            <Download variant="nav" />
+          </div>
         </div>
       </header>
 
@@ -183,7 +183,7 @@ export default function Home() {
               request. These are the people building it.
             </p>
             <div className={s.actions}>
-              <a className={s.primary} href={REPO_URL} target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+              <a className={s.primary} href={REPO_URL} target="_blank" rel="noopener noreferrer">Star on GitHub <Stars /></a>
               <a className={s.secondary} href={CONTRIBUTING_URL} target="_blank" rel="noopener noreferrer">How to contribute</a>
             </div>
           </div>
@@ -204,10 +204,7 @@ export default function Home() {
 
       <footer className={s.footer}>
         <div>
-          <a className={s.brand} href="#top">
-            <HatMark className={s.mark} />
-            WizardJS
-          </a>
+          <Logo />
           <p>The open source JavaScript and TypeScript playground for your desktop.</p>
         </div>
         <div className={s.footerLinks}>

@@ -45,6 +45,17 @@ export function fetchLatestRelease(): Promise<Release> {
   return releaseRequest;
 }
 
+let starsRequest: Promise<number | null> | null = null;
+
+/** Fetches the star count once per page. Null if GitHub can't be reached. */
+export function fetchStars(): Promise<number | null> {
+  starsRequest ??= fetch(`https://api.github.com/repos/${REPO}`)
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then((data: { stargazers_count: number }) => data.stargazers_count)
+    .catch(() => null);
+  return starsRequest;
+}
+
 export function detectOS(): OS | null {
   const ua = navigator.userAgent.toLowerCase();
   if (/iphone|ipad|android/.test(ua)) return null;
