@@ -1,5 +1,7 @@
 export const REPO = "FranciscoJBrito/WizardJS";
-export const RELEASES_URL = `https://github.com/${REPO}/releases`;
+export const REPO_URL = `https://github.com/${REPO}`;
+export const RELEASES_URL = `${REPO_URL}/releases`;
+export const CONTRIBUTING_URL = `${REPO_URL}/blob/develop/CONTRIBUTING.md`;
 const LATEST_URL = `${RELEASES_URL}/latest`;
 
 export type OS = "windows" | "macos" | "linux";
