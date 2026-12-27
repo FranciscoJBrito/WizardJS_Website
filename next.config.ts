@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    // The landing lived here before the redesign
+    return [{ source: "/grimoire", destination: "/", permanent: true }];
+  },
 };
 
 export default nextConfig;

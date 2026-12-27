@@ -15,10 +15,13 @@ const firaCode = Fira_Code({
   display: "swap",
 });
 
+const TITLE = "WizardJS: Offline JavaScript & TypeScript Playground";
+const DESCRIPTION =
+  "Free, open source playground for JavaScript and TypeScript. Write code and see the result as you type, offline and with no account, on macOS, Windows and Linux.";
+
 export const metadata: Metadata = {
-  title: "WizardJS - The Ultimate JavaScript & TypeScript Playground",
-  description: "Open source alternative to RunJS. Complete JavaScript and TypeScript playground with Monaco Editor, real-time execution, and advanced features. Download for macOS, Windows, and Linux.",
-  keywords: ["javascript", "typescript", "playground", "editor", "runjs", "monaco", "electron", "open source", "wizardjs", "code editor", "js playground", "typescript editor", "javascript runner", "code execution", "developer tools", "programming", "coding", "web development"],
+  title: TITLE,
+  description: DESCRIPTION,
   authors: [{ name: "Francisco Brito", url: "https://github.com/FranciscoJBrito" }],
   creator: "Francisco Brito",
   publisher: "Francisco Brito",
@@ -37,8 +40,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "WizardJS - The Ultimate JavaScript & TypeScript Playground",
-    description: "Open source alternative to RunJS. Complete JavaScript and TypeScript playground with Monaco Editor, real-time execution, and advanced features. Download for macOS, Windows, and Linux.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://wizardjs.com",
     siteName: "WizardJS",
     type: "website",
@@ -54,13 +57,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WizardJS - The Ultimate JavaScript & TypeScript Playground",
-    description: "Open source alternative to RunJS. Complete JavaScript and TypeScript playground with Monaco Editor, real-time execution, and advanced features.",
+    title: TITLE,
+    description: DESCRIPTION,
     creator: "@FranciscoJBrito",
     images: ["https://wizardjs.com/og-image.png"],
-  },
-  verification: {
-    google: "your-google-verification-code",
   },
   alternates: {
     canonical: "https://wizardjs.com",
@@ -79,10 +79,14 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "WizardJS",
-    "description": "Open source alternative to RunJS. Complete JavaScript and TypeScript playground with Monaco Editor, real-time execution, and advanced features.",
+    "description": DESCRIPTION,
     "url": "https://wizardjs.com",
+    "sameAs": "https://github.com/FranciscoJBrito/WizardJS",
+    "image": "https://wizardjs.com/og-image.png",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": ["macOS", "Windows", "Linux"],
+    "operatingSystem": "macOS, Windows, Linux",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -93,20 +97,14 @@ export default function RootLayout({
       "name": "Francisco Brito",
       "url": "https://github.com/FranciscoJBrito"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Francisco Brito"
-    },
-    "downloadUrl": "https://github.com/FranciscoJBrito/WizardJS/releases",
-    "screenshot": "https://wizardjs.com/og-image.png",
+    "downloadUrl": "https://github.com/FranciscoJBrito/WizardJS/releases/latest",
     "featureList": [
-      "JavaScript and TypeScript support",
-      "Monaco Editor integration",
-      "Real-time code execution",
-      "Cross-platform compatibility",
-      "Open source"
-    ],
-    "keywords": "javascript, typescript, playground, editor, monaco, electron, open source, developer tools"
+      "Runs JavaScript and TypeScript as you type",
+      "Works offline, with no account",
+      "TypeScript without configuration",
+      "Monaco Editor with autocompletion",
+      "Stops infinite loops"
+    ]
   };
 
   return (
