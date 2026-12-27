@@ -17,7 +17,7 @@ const firaCode = Fira_Code({
 
 const TITLE = "WizardJS: Offline JavaScript & TypeScript Playground";
 const DESCRIPTION =
-  "Free, open source alternative to RunJS for quick experiments. Write JavaScript and TypeScript and see the result as you type, offline, on macOS, Windows and Linux.";
+  "Free, open source playground for JavaScript and TypeScript. Write code and see the result as you type, offline and with no account, on macOS, Windows and Linux.";
 
 export const metadata: Metadata = {
   title: TITLE,
