@@ -5,6 +5,7 @@ import { Footer } from "../_home/Footer";
 import { Header } from "../_home/Header";
 import home from "../_home/home.module.css";
 import { getLatestRelease, getStars } from "../_lib/github";
+import { REPO_URL } from "../_lib/releases";
 import s from "./capabilities.module.css";
 
 const TITLE = "What WizardJS Can and Can’t Run";
@@ -41,10 +42,11 @@ const RUNS = [
   { title: "Your files", text: "Open and save .js and .ts files, and keep several open in tabs." },
 ];
 
-const DOES_NOT_RUN = [
-  { title: "Packages and modules", text: "import, export and require aren’t supported, so npm packages and Node.js modules can’t be loaded." },
+/** `issue` marks what the roadmap already plans to support: https://github.com/FranciscoJBrito/WizardJS/issues/40 */
+const DOES_NOT_RUN: { title: string; text: string; issue?: number }[] = [
+  { title: "Packages and modules", text: "import, export and require aren’t supported yet, so npm packages and Node.js modules can’t be loaded.", issue: 5 },
   { title: "Network requests", text: "Code that uses fetch or XMLHttpRequest isn’t run." },
-  { title: "Timers", text: "Code that uses setTimeout or setInterval isn’t run." },
+  { title: "Timers", text: "Code that uses setTimeout or setInterval isn’t run yet.", issue: 27 },
   { title: "Page and storage APIs", text: "There’s no page to work with: document, window and localStorage are off limits." },
   { title: "Async output", text: "Top-level await isn’t supported, and anything logged after an await or inside then() doesn’t appear." },
   { title: "Type checking", text: "Types are removed before the code runs, so a type error isn’t reported." },
@@ -87,6 +89,17 @@ export default async function Capabilities() {
             {DOES_NOT_RUN.map((item) => (
               <li key={item.title}>
                 <h3>{item.title}</h3>
+                {item.issue && (
+                  <a
+                    className={s.planned}
+                    href={`${REPO_URL}/issues/${item.issue}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.title}: planned, see the issue on GitHub`}
+                  >
+                    Planned
+                  </a>
+                )}
                 <p>{item.text}</p>
               </li>
             ))}
