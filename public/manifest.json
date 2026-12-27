@@ -1,7 +1,7 @@
 {
   "name": "WizardJS - JavaScript & TypeScript Playground",
   "short_name": "WizardJS",
-  "description": "Open source alternative to RunJS. Complete JavaScript and TypeScript playground with Monaco Editor.",
+  "description": "Free, open source JavaScript and TypeScript playground that works offline on macOS, Windows and Linux.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

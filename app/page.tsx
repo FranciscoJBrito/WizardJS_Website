@@ -65,6 +65,7 @@ export default async function Home() {
 
       <main>
         <section className={s.hero}>
+          <p className={s.eyebrow}>The open source JavaScript and TypeScript playground for desktop</p>
           <h1>Write the spell, <br />watch the magic</h1>
           <p className={s.lede}>
             WizardJS runs your JavaScript and TypeScript as you write it. Free, offline and right on your desktop.
