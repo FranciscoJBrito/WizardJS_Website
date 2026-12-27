@@ -1,14 +1,16 @@
+import Link from "next/link";
 import { Code } from "./_home/Code";
 import { Contributors } from "./_home/Contributors";
 import { Download } from "./_home/Download";
+import { Footer } from "./_home/Footer";
+import { Header } from "./_home/Header";
 import s from "./_home/home.module.css";
-import { Logo } from "./_home/Logo";
 import { Platforms } from "./_home/Platforms";
 import { Playground } from "./_home/Playground";
 import { ERASED, LOOP, TYPED } from "./_home/snippets";
-import { GitHubButton, Stars } from "./_home/Stars";
+import { Stars } from "./_home/Stars";
 import { getContributors, getLatestRelease, getStars } from "./_lib/github";
-import { RELEASES_URL, REPO } from "./_lib/releases";
+import { CONTRIBUTING_URL, REPO_URL } from "./_lib/releases";
 
 const LOOP_ERROR = `  2 |
 > 3 | while (true) {
@@ -21,25 +23,6 @@ const LIMITS = [
   { title: "Guarded APIs", text: "Code that calls network, storage or page APIs isn’t run." },
 ];
 
-const REPO_URL = `https://github.com/${REPO}`;
-const CONTRIBUTING_URL = `${REPO_URL}/blob/develop/CONTRIBUTING.md`;
-
-const SECTIONS = [
-  { href: "#typescript", label: "TypeScript" },
-  { href: "#safe", label: "Safe execution" },
-  { href: "#offline", label: "Offline" },
-  { href: "#platforms", label: "Platforms" },
-  { href: "#open-source", label: "Open source" },
-];
-
-const PROJECT = [
-  { href: REPO_URL, label: "GitHub" },
-  { href: RELEASES_URL, label: "Releases" },
-  { href: CONTRIBUTING_URL, label: "Contributing" },
-  { href: `${REPO_URL}/discussions`, label: "Discussions" },
-  { href: `${REPO_URL}/blob/develop/LICENSE`, label: "MIT License" },
-];
-
 /** Seconds before the page is rebuilt with fresh GitHub data. */
 export const revalidate = 600;
 
@@ -48,20 +31,7 @@ export default async function Home() {
 
   return (
     <div className={s.root} id="top">
-      <header className={s.nav}>
-        <div className={s.navInner}>
-          <Logo />
-          <nav className={s.links}>
-            {SECTIONS.map((section) => (
-              <a key={section.href} href={section.href}>{section.label}</a>
-            ))}
-          </nav>
-          <div className={s.navActions}>
-            <GitHubButton count={stars} />
-            <Download variant="nav" release={release} />
-          </div>
-        </div>
-      </header>
+      <Header stars={stars} release={release} />
 
       <main>
         <section className={s.hero}>
@@ -157,6 +127,9 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+          <p className={s.more}>
+            <Link href="/capabilities">See what WizardJS can and can’t run</Link>
+          </p>
         </section>
 
         <section id="offline" className={s.offline}>
@@ -209,26 +182,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className={s.footer}>
-        <div>
-          <Logo />
-          <p>The open source JavaScript and TypeScript playground for your desktop.</p>
-        </div>
-        <div className={s.footerLinks}>
-          <nav aria-label="Product">
-            <h3>Product</h3>
-            {SECTIONS.map((section) => (
-              <a key={section.href} href={section.href}>{section.label}</a>
-            ))}
-          </nav>
-          <nav aria-label="Project">
-            <h3>Project</h3>
-            {PROJECT.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
-            ))}
-          </nav>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

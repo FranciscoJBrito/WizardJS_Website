@@ -568,6 +568,16 @@ button.tab:hover {
   color: var(--muted);
 }
 
+.more {
+  margin-top: 36px;
+  font-size: 15px;
+}
+.more a {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Offline */
 
 .offline {
